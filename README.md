@@ -36,4 +36,8 @@ Per playlist HLS si possono usare attributi EXT-X-KEY:
 
 ## Build
 
-Aprire il repository in Android Studio, sincronizzare Gradle e eseguire il modulo `app` su Android 7.0+.
+Ogni push su `main` e ogni pull request avviano automaticamente GitHub Actions. Puoi avviare una compilazione manuale dalla scheda **Actions** selezionando **Android APK** e **Run workflow**.
+
+Al termine, scarica `m3u-player-debug` dagli artifact dell'esecuzione. Per installarlo, trasferisci l'APK sul dispositivo Android e abilita l'installazione da questa origine.
+
+Per compilare in locale, apri il repository in Android Studio e sincronizza Gradle, oppure esegui `./gradlew assembleDebug`. Il progetto richiede Android 7.0+.

@@ -15,7 +15,6 @@ import androidx.media3.exoplayer.drm.DefaultDrmSessionManager
 import androidx.media3.exoplayer.drm.FrameworkMediaDrm
 import androidx.media3.exoplayer.drm.MediaDrmCallback
 import androidx.media3.exoplayer.drm.ExoMediaDrm
-import androidx.media3.exoplayer.drm.DrmSessionManager
 import androidx.media3.exoplayer.drm.DrmSessionManagerProvider
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
@@ -72,7 +71,7 @@ class PlayerActivity : AppCompatActivity() {
 
         if (!kid.isNullOrBlank() && !key.isNullOrBlank()) {
             val callback = ClearKeyMediaDrmCallback(kid, key)
-            val drmManager = DefaultDrmSessionManager.Builder(this)
+            val drmManager = DefaultDrmSessionManager.Builder()
                 .setUuidAndExoMediaDrmProvider(C.CLEARKEY_UUID, FrameworkMediaDrm.DEFAULT_PROVIDER)
                 .build(callback)
             val drmProvider = DrmSessionManagerProvider { drmManager }
